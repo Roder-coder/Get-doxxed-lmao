@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Get Doxxed Dude</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      color: white;
+      font-family: Impact, sans-serif;
+      height: 100vh;
+    }
+    #text {
+      position: absolute;
+      font-size: 4em;
+      font-weight: bold;
+      user-select: none;
+      text-shadow: 0 0 20px white;
+    }
+    .meme {
+      position: absolute;
+      width: 120px;
+      height: auto;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="text">GET DOXXED DUDE</div>
+
+  <!-- Background meme music -->
+  <audio autoplay loop>
+    <source src="https://www.myinstants.com/media/sounds/vine-boom.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const text = document.getElementById("text");
+    let x = 100, y = 100;
+    let dx = 5, dy = 4;
+    let angle = 0;
+
+    const memes = [
+      "https://i.imgflip.com/30b1gx.jpg", // trollface
+      "https://i.kym-cdn.com/entries/icons/original/000/000/091/TrollFace.jpg", // classic troll
+      "https://i.kym-cdn.com/photos/images/original/000/538/716/4d2.jpg", // shrek
+      "https://i.imgflip.com/1bij.jpg", // distracted boyfriend
+      "https://i.kym-cdn.com/photos/images/original/001/390/096/da5.jpg" // pepe
+    ];
+
+    function randomColor() {
+      return `hsl(${Math.random() * 360}, 100%, 50%)`;
+    }
+
+    function addMeme() {
+      const img = document.createElement("img");
+      img.src = memes[Math.floor(Math.random() * memes.length)];
+      img.className = "meme";
+      img.style.left = Math.random() * window.innerWidth + "px";
+      img.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(img);
+
+      // Give meme its own movement
+      let mx = Math.random() * window.innerWidth;
+      let my = Math.random() * window.innerHeight;
+      let mdx = (Math.random() - 0.5) * 6;
+      let mdy = (Math.random() - 0.5) * 6;
+
+      function moveMeme() {
+        mx += mdx;
+        my += mdy;
+        if (mx < 0 || mx + img.width > window.innerWidth) mdx = -mdx;
+        if (my < 0 || my + img.height > window.innerHeight) mdy = -mdy;
+        img.style.left = mx + "px";
+        img.style.top = my + "px";
+      }
+
+      const memeInterval = setInterval(moveMeme, 30);
+      setTimeout(() => { img.remove(); clearInterval(memeInterval); }, 7000);
+    }
+
+    function animate() {
+      x += dx;
+      y += dy;
+      if (x < 0 || x + text.offsetWidth > window.innerWidth) dx = -dx;
+      if (y < 0 || y + text.offsetHeight > window.innerHeight) dy = -dy;
+
+      angle += 10;
+      text.style.left = x + "px";
+      text.style.top = y + "px";
+      text.style.transform = `rotate(${angle}deg)`;
+      text.style.color = randomColor();
+      document.body.style.background = randomColor();
+
+      if (Math.random() < 0.05) addMeme();
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
